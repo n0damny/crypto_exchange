@@ -1,0 +1,112 @@
+<%# content_for :title, "New transaction" %>
+
+<!--<h1>New transaction</h1>-->
+
+<%#= render "form", transaction: @transaction %>
+
+<!--<br>-->
+
+<!--<div>-->
+  <%#= link_to "Back to transactions", transactions_path %>
+<!--</div>-->
+<div class="max-w-md mx-auto bg-white rounded-xl shadow-md overflow-hidden md:max-w-2xl my-10">
+  <div class="p-8">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">Crypto Exchange</h1>
+
+    <%= form_with(model: @transaction, url: transactions_path, class: "space-y-6") do |form| %>
+      <div class="space-y-4">
+        <div>
+          <%= form.label :amount, "You send (USDT)", class: "block text-sm font-medium text-gray-700" %>
+          <div class="mt-1 relative rounded-md shadow-sm">
+            <%= form.number_field :amount, step: "0.01", class: "focus:ring-indigo-500 focus:border-indigo-500 block w-full pr-12 sm:text-sm border-gray-300 rounded-md", id: "usdt-amount" %>
+            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+              <span class="text-gray-500 sm:text-sm">USDT</span>
+            </div>
+          </div>
+          <p id="usdt-error" class="mt-2 text-sm text-red-600 hidden">Maximum amount is 30 USDT</p>
+        </div>
+
+        <div>
+          <label for="btc-amount" class="block text-sm font-medium text-gray-700">You get (sBTC)</label>
+          <div class="mt-1 relative rounded-md shadow-sm">
+            <input type="text" id="btc-amount" readonly class="bg-gray-100 block w-full pr-12 sm:text-sm border-gray-300 rounded-md">
+            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+              <span class="text-gray-500 sm:text-sm">sBTC</span>
+            </div>
+          </div>
+          <p id="btc-error" class="mt-2 text-sm text-red-600 hidden"></p>
+        </div>
+
+        <div>
+          <%= form.label :to, "Recipient address", class: "block text-sm font-medium text-gray-700" %>
+          <%= form.text_field :to, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md", placeholder: "sBTC address" %>
+          <%= render "field_error", errors: @transaction.errors[:to] %>
+        </div>
+
+        <div>
+          <%= form.label :email, "E-mail address", class: "block text-sm font-medium text-gray-700" %>
+          <%= form.email_field :email, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md", placeholder: "your@email.com" %>
+          <%= render "field_error", errors: @transaction.errors[:email] %>
+        </div>
+
+        <div class="flex items-start">
+          <div class="flex items-center h-5">
+            <%= form.check_box :terms_accepted, class: "focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded" %>
+          </div>
+          <div class="ml-3 text-sm">
+            <%= form.label :terms_accepted, "I agree with KYC/AML terms", class: "font-medium text-gray-700" %>
+          </div>
+        </div>
+        <%= render "field_error", errors: @transaction.errors[:terms_accepted] %>
+      </div>
+
+      <div>
+        <%= form.submit "Exchange now", class: "w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const exchangeRate = <%= @exchange_rate %>;
+        const usdtInput = document.getElementById('usdt-amount');
+        const btcInput = document.getElementById('btc-amount');
+        const usdtError = document.getElementById('usdt-error');
+        const btcError = document.getElementById('btc-error');
+
+        function calculateBtcAmount(usdt) {
+            const exchangeFee = usdt * 0.03;
+            const amountAfterFee = usdt - exchangeFee;
+            const btcAmount = (amountAfterFee * exchangeRate) - 0.000006;
+            return btcAmount > 0 ? btcAmount : 0;
+        }
+
+        function updateBtcAmount() {
+            const usdtValue = parseFloat(usdtInput.value) || 0;
+
+            if (usdtValue > 30) {
+                usdtError.classList.remove('hidden');
+                btcInput.value = '';
+            } else {
+                usdtError.classList.add('hidden');
+                const btcAmount = calculateBtcAmount(usdtValue);
+                btcInput.value = btcAmount.toFixed(8);
+
+                // Validate BTC amount
+                const maxBtc = calculateBtcAmount(30);
+                if (btcAmount > maxBtc) {
+                    btcError.textContent = `Maximum amount is ${maxBtc.toFixed(8)} sBTC`;
+                    btcError.classList.remove('hidden');
+                } else {
+                    btcError.classList.add('hidden');
+                }
+            }
+        }
+
+        usdtInput.addEventListener('input', updateBtcAmount);
+
+        // Initial calculation
+        updateBtcAmount();
+    });
+</script>

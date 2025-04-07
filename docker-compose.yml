@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - RAILS_ENV=production
+      - EXCHANGE_FEE_RATE=0.03
+      - NETWORK_FEE=0.000006
+    volumes:
+      - ./tmp/wallet.json:/app/tmp/wallet.json
+      - db-data:/app/db
+
+volumes:
+  db-data:
