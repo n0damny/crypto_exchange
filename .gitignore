@@ -57,6 +57,7 @@ node_modules/
 /public/packs
 /public/packs-test
 /public/assets
+/public/vite-dev
 
 # Ignore yarn files
 /yarn-error.log
@@ -67,3 +68,5 @@ yarn-debug.log*
 /storage/*
 !/storage/.keep
 /public/uploads
+
+/.idea

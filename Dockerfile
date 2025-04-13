@@ -18,8 +18,8 @@ RUN yarn install
 
 COPY . .
 
-RUN bundle exec rails assets:precompile
+RUN chmod +x ./entrypoints/entrypoint.sh
 
-EXPOSE 3000
+ENTRYPOINT ["sh", "./entrypoints/entrypoint.sh"]
 
-CMD ["rails", "server", "-b", "0.0.0.0"]
+EXPOSE 3003

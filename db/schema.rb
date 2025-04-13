@@ -14,8 +14,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_05_152638) do
   create_table "transactions", force: :cascade do |t|
     t.decimal "amount", null: false
     t.decimal "btc_amount"
-    t.string "email"
-    t.string "txid", null: false
+    t.string "email", null: false
+    t.string "txid"
     t.string "from"
     t.string "to", null: false
     t.decimal "exchange_rate", null: false

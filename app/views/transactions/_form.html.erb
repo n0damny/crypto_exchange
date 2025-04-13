@@ -1,62 +1,52 @@
-<%= form_with(model: transaction) do |form| %>
-  <% if transaction.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(transaction.errors.count, "error") %> prohibited this transaction from being saved:</h2>
-
-      <ul>
-        <% transaction.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
+<%= form_with(model: transaction, id: "exchange_form", data: { controller: "exchange" }, url: transactions_path, class: "space-y-6") do |form| %>
+  <div class="space-y-4">
+    <%= form.hidden_field :exchange_rate, value: transaction.exchange_rate %>
+    <div>
+      <%= form.label :amount, "You send (USDT)", class: "block text-sm font-medium text-gray-700" %>
+      <div class="mt-1 relative rounded-md shadow-sm">
+        <%= form.number_field :amount, step: "0.01", class: "focus:ring-indigo-500 focus:border-indigo-500 block w-full pr-12 sm:text-sm border-gray-300 rounded-md", id: "usdt-amount", data: { action: "input->exchange#calculate", 'exchange-target': 'usdtAmount' } %>
+        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+          <span class="text-gray-500 sm:text-sm">USDT</span>
+        </div>
+      </div>
+      <p id="usdt-error" class="mt-2 text-sm text-red-600 hidden">Maximum amount is 30 USDT</p>
     </div>
-  <% end %>
 
-  <div>
-    <%= form.label :amount, style: "display: block" %>
-    <%= form.text_field :amount %>
+    <div>
+      <label for="btc-amount" class="block text-sm font-medium text-gray-700">You get (sBTC)</label>
+      <div class="mt-1 relative rounded-md shadow-sm">
+        <input type="text" id="btc-amount" readonly class="bg-gray-100 block w-full pr-12 sm:text-sm border-gray-300 rounded-md" data-exchange-target='btcAmount'>
+        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+          <span class="text-gray-500 sm:text-sm">sBTC</span>
+        </div>
+      </div>
+      <p id="btc-error" class="mt-2 text-sm text-red-600 hidden"></p>
+    </div>
+
+    <div>
+      <%= form.label :to, "Recipient address", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.text_field :to, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md", placeholder: "sBTC address" %>
+      <%= render "field_error", errors: @transaction.errors[:to] %>
+    </div>
+
+    <div>
+      <%= form.label :email, "E-mail address", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.email_field :email, class: "mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md", placeholder: "your@email.com" %>
+      <%= render "field_error", errors: @transaction.errors[:email] %>
+    </div>
+
+    <div class="flex items-start">
+      <div class="flex items-center h-5">
+        <%= form.check_box :terms_accepted, class: "focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded", data: { action: "change->exchange#validate" } %>
+      </div>
+      <div class="ml-3 text-sm">
+        <%= form.label :terms_accepted, "I agree with KYC/AML terms", class: "font-medium text-gray-700" %>
+      </div>
+    </div>
+    <%= render "field_error", errors: @transaction.errors[:terms_accepted] %>
   </div>
 
   <div>
-    <%= form.label :btc_amount, style: "display: block" %>
-    <%= form.text_field :btc_amount %>
-  </div>
-
-  <div>
-    <%= form.label :email, style: "display: block" %>
-    <%= form.text_field :email %>
-  </div>
-
-  <div>
-    <%= form.label :txid, style: "display: block" %>
-    <%= form.text_field :txid %>
-  </div>
-
-  <div>
-    <%= form.label :from, style: "display: block" %>
-    <%= form.text_field :from %>
-  </div>
-
-  <div>
-    <%= form.label :to, style: "display: block" %>
-    <%= form.text_field :to %>
-  </div>
-
-  <div>
-    <%= form.label :exchange_rate, style: "display: block" %>
-    <%= form.text_field :exchange_rate %>
-  </div>
-
-  <div>
-    <%= form.label :exchange_fee, style: "display: block" %>
-    <%= form.text_field :exchange_fee %>
-  </div>
-
-  <div>
-    <%= form.label :status, style: "display: block" %>
-    <%= form.text_field :status %>
-  </div>
-
-  <div>
-    <%= form.submit %>
+    <%= form.submit "Exchange now", class: "w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500", 'data-exchange-target': 'submitButton' %>
   </div>
 <% end %>

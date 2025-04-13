@@ -26,6 +26,6 @@ class Transaction < ApplicationRecord
 
     # self.network_fee = 0.000006 # вычитается при отправке в сеть
     self.exchange_fee = amount * ENV.fetch('EXCHANGE_FEE', 0.03).to_f
-    self.btc_amount = (amount * exchange_rate - exchange_fee)
+    self.btc_amount = (amount - exchange_fee) * exchange_rate
   end
 end

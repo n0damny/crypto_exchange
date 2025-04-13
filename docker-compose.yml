@@ -2,14 +2,19 @@ services:
   app:
     build: .
     ports:
-      - "3000:3000"
+      - "3003:3003"
+      - "3036:3036" # Vite dev server
     environment:
-      - RAILS_ENV=production
+      - RAILS_ENV=development
       - EXCHANGE_FEE_RATE=0.03
       - NETWORK_FEE=0.000006
+      - VITE_RUBY_HOST=0.0.0.0
+      - VITE_RUBY_ASSETS_DIR=/app/public/vite
+      - VITE_RUBY_PUBLIC_OUTPUT_DIR=/app/public/vite
     volumes:
-      - ./tmp/wallet.json:/app/tmp/wallet.json
       - db-data:/app/db
-
+      - node_modules:/app/node_modules
+      - ./config/vite.json:/app/config/vite.json
 volumes:
   db-data:
+  node_modules:

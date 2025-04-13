@@ -4,7 +4,7 @@ class CreateTransactions < ActiveRecord::Migration[8.0]
       t.decimal :amount, null: false
       t.decimal :btc_amount
       t.string :email, null: false
-      t.string :txid, null: false
+      t.string :txid
       t.string :from
       t.string :to, null: false
       t.decimal :exchange_rate, null: false

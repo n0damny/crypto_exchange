@@ -7,3 +7,9 @@ application.debug = false
 window.Stimulus   = application
 
 export { application }
+
+import { Turbo } from "@hotwired/turbo-rails"
+Turbo.StreamActions.redirect_to = function () {
+    const url = this.getAttribute('url') || '/'
+    Turbo.visit(url)
+}

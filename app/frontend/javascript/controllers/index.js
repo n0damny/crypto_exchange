@@ -3,6 +3,9 @@
 // ./bin/rails generate stimulus controllerName
 
 import { application } from "./application"
+//
+// import HelloController from "./hello_controller"
+// application.register("hello", HelloController)
 
-import HelloController from "./hello_controller"
-application.register("hello", HelloController)
+import ExchangeController from "./exchange_controller"
+application.register("exchange", ExchangeController)

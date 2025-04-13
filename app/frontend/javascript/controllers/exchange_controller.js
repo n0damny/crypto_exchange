@@ -1,46 +1,67 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-    static targets = ["usdtAmount", "btcAmount", "usdtError", "btcError"]
-
+    static targets = ["btcAmount", "usdtAmount", "submitButton"]
     static values = {
-        rate: Number
+        exchangeRate: Number,
+        exchangeFee: { type: Number, default: 0.03 },
+        networkFee: { type: Number, default: 0.000006 }
     }
 
     connect() {
-        this.updateBtcAmount()
+        console.log("Exchange controller connected")
+        this.calculate()
+    }
+
+    reconnect() {
+        console.log("Reconnecting exchange controller")
+        this.calculate()
     }
 
     calculate() {
-        this.updateBtcAmount()
-    }
-
-    updateBtcAmount() {
         const usdtValue = parseFloat(this.usdtAmountTarget.value) || 0
+        const maxUsdt = 30
+        const btcAmount = this.calculateBtcAmount(usdtValue)
 
-        if (usdtValue > 30) {
-            this.usdtErrorTarget.classList.remove('hidden')
-            this.btcAmountTarget.value = ''
-        } else {
-            this.usdtErrorTarget.classList.add('hidden')
-            const btcAmount = this.calculateBtcAmount(usdtValue)
-            this.btcAmountTarget.value = btcAmount.toFixed(8)
-
-            // Validate BTC amount
-            const maxBtc = this.calculateBtcAmount(30)
-            if (btcAmount > maxBtc) {
-                this.btcErrorTarget.textContent = `Maximum amount is ${maxBtc.toFixed(8)} sBTC`
-                this.btcErrorTarget.classList.remove('hidden')
-            } else {
-                this.btcErrorTarget.classList.add('hidden')
-            }
-        }
+        this.validateUsdt(usdtValue, maxUsdt)
+        this.updateBtcField(btcAmount)
+        this.validateForm()
     }
 
     calculateBtcAmount(usdt) {
-        const exchangeFee = usdt * 0.03
-        const amountAfterFee = usdt - exchangeFee
-        const btcAmount = (amountAfterFee * this.rateValue) - 0.000006
-        return btcAmount > 0 ? btcAmount : 0
+        const exchangeRate = document.getElementById('transaction_exchange_rate').value
+        const amountAfterFee = usdt * (1 - this.exchangeFeeValue)
+        return (amountAfterFee * exchangeRate - this.networkFeeValue).toFixed(8)
+    }
+
+    validateUsdt(usdtValue, maxUsdt) {
+        const errorElement = document.getElementById('usdt-error')
+        if (usdtValue > maxUsdt) {
+            errorElement.textContent = `Maximum amount is ${maxUsdt} USDT`
+            errorElement.classList.remove('hidden')
+        } else {
+            errorElement.classList.add('hidden')
+        }
+    }
+
+    updateBtcField(btcAmount) {
+        console.log(btcAmount)
+        this.btcAmountTarget.value = btcAmount > 0 ? btcAmount : '0'
+    }
+
+    validate() {
+        this.validateForm()
+    }
+
+    validateForm() {
+        // const termsChecked = document.querySelector('input[name="transaction[terms_accepted]"]').checked
+        const termsChecked = document.getElementById('transaction_terms_accepted').checked
+        const usdtValid = parseFloat(this.usdtAmountTarget.value) > 0 &&
+            parseFloat(this.usdtAmountTarget.value) <= 30
+        const submitButton = this.submitButtonTarget
+
+        console.log(termsChecked)
+
+        submitButton.disabled = !(termsChecked && usdtValid)
     }
 }
