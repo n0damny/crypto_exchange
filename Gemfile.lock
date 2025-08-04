@@ -79,7 +79,6 @@ GEM
     base64 (0.2.0)
     bcrypt_pbkdf (1.1.1)
     bcrypt_pbkdf (1.1.1-arm64-darwin)
-    bcrypt_pbkdf (1.1.1-x86_64-darwin)
     bech32 (1.5.0)
       thor (>= 1.1.0)
     benchmark (0.4.0)
@@ -87,10 +86,10 @@ GEM
     bindex (0.8.1)
     bip-schnorr (0.7.0)
       ecdsa_ext (~> 0.5.0)
-    bitcoinrb (1.8.1)
+    bitcoinrb (1.9.0)
       base32 (>= 0.3.4)
       base64 (~> 0.2.0)
-      bech32 (>= 1.3.0)
+      bech32 (>= 1.5.0)
       bip-schnorr (>= 0.7.0)
       daemon-spawn
       ecdsa_ext (~> 0.5.1)
@@ -99,6 +98,7 @@ GEM
       iniparse
       leb128 (~> 1.0.0)
       logger
+      merkle (= 0.3.0)
       murmurhash3 (~> 0.1.7)
       observer (~> 0.1.2)
       secp256k1rb (= 0.1.1)
@@ -139,7 +139,13 @@ GEM
       tzinfo
     eventmachine (1.2.7)
     eventmachine_httpserver (0.2.1)
-    ffi (1.17.0-arm64-darwin)
+    ffi (1.17.2-aarch64-linux-gnu)
+    ffi (1.17.2-aarch64-linux-musl)
+    ffi (1.17.2-arm-linux-gnu)
+    ffi (1.17.2-arm-linux-musl)
+    ffi (1.17.2-arm64-darwin)
+    ffi (1.17.2-x86_64-linux-gnu)
+    ffi (1.17.2-x86_64-linux-musl)
     fugit (1.11.1)
       et-orbi (~> 1, >= 1.2.11)
       raabro (~> 1.4)
@@ -184,6 +190,7 @@ GEM
       net-smtp
     marcel (1.0.4)
     matrix (0.4.2)
+    merkle (0.3.0)
     mini_mime (1.1.5)
     minitest (5.25.5)
     msgpack (1.8.0)
@@ -215,8 +222,6 @@ GEM
     nokogiri (1.18.7-arm-linux-musl)
       racc (~> 1.4)
     nokogiri (1.18.7-arm64-darwin)
-      racc (~> 1.4)
-    nokogiri (1.18.7-x86_64-darwin)
       racc (~> 1.4)
     nokogiri (1.18.7-x86_64-linux-gnu)
       racc (~> 1.4)
@@ -353,7 +358,6 @@ GEM
     sqlite3 (2.6.0-arm-linux-gnu)
     sqlite3 (2.6.0-arm-linux-musl)
     sqlite3 (2.6.0-arm64-darwin)
-    sqlite3 (2.6.0-x86_64-darwin)
     sqlite3 (2.6.0-x86_64-linux-gnu)
     sqlite3 (2.6.0-x86_64-linux-musl)
     sshkit (1.24.0)
@@ -370,7 +374,6 @@ GEM
     thruster (0.1.12)
     thruster (0.1.12-aarch64-linux)
     thruster (0.1.12-arm64-darwin)
-    thruster (0.1.12-x86_64-darwin)
     thruster (0.1.12-x86_64-linux)
     timeout (0.4.3)
     turbo-rails (2.0.13)
@@ -413,7 +416,6 @@ PLATFORMS
   arm-linux-gnu
   arm-linux-musl
   arm64-darwin
-  x86_64-darwin
   x86_64-linux
   x86_64-linux-gnu
   x86_64-linux-musl
